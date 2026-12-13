@@ -1,0 +1,21 @@
+{
+  "name": "field-group-plus-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FieldGroupPlus の管理画面用 JS（ビルドして ../extension/plugins/FieldGroupPlus/assets に出力する）",
+  "scripts": {
+    "build": "node build.mjs ../extension/plugins/FieldGroupPlus/assets",
+    "analyze": "ANALYZE=1 node build.mjs ../extension/plugins/FieldGroupPlus/assets"
+  },
+  "dependencies": {
+    "@ablogcms/media": "3.2.44",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

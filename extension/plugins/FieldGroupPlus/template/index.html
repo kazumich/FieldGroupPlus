@@ -1,0 +1,42 @@
+<header>
+  <div>
+    @include("/admin/topicpath.html")
+  </div>
+  <div>
+    <h1 class="acms-admin-admin-title js-dialog-title">Field Group Plus</h1>
+  </div>
+</header>
+
+<!-- BEGIN_MODULE Admin_Config -->
+<!-- BEGIN_IF [{notice_mess}/nem/] -->
+<div role="alert" class="acms-admin-alert acms-admin-alert-info acms-admin-alert-icon">
+  <span class="acms-admin-alert-icon-before acms-admin-icon-news" aria-hidden="true"></span>
+  設定を保存しました
+  <button type="button" class="js-acms-alert-close acms-admin-alert-icon-after acms-admin-margin-right-mini" aria-label="アラートを閉じる">×</button>
+</div><!-- END_IF -->
+
+<form action="" method="post" class="acms-admin-form">
+  <div class="js-acms_fix_marker acms_fix_bg">
+    <div class="acms_fix_bg_index">
+      <button type="submit" name="ACMS_POST_Config" class="acms-admin-btn-admin acms-admin-btn-admin-primary acms-admin-btn-admin-save js-saving-splash">保存</button>
+    </div>
+  </div>
+
+  <p>
+    管理画面のすべてのカスタムフィールドグループに、「前に追加」「メディアの複数選択」「CSV の読み込みと書き出し」を足します。
+    テンプレートを変える必要はありません。
+  </p>
+
+  <h2 class="acms-admin-admin-title2">対象から外すグループ</h2>
+  <table class="acms-admin-table-admin-edit">
+    <tr>
+      <th>グループ名<i class="acms-admin-icon-tooltip js-acms-tooltip-hover" data-acms-tooltip="独自の JavaScript を使っているグループなど、このプラグインの機能を付けたくないグループの名前を、1 行に 1 つ書きます。例: @sample"></i></th>
+      <td>
+        <textarea name="field_group_plus_exclude" rows="5" class="acms-admin-form-width-full" placeholder="@sample">{field_group_plus_exclude}</textarea>
+        <input type="hidden" name="config[]" value="field_group_plus_exclude" />
+        <p class="acms-admin-text-muted">フィールドグループの hidden（<code>name="@sample[]"</code>）の <code>@sample</code> の部分です。@ は付けても付けなくてもかまいません。</p>
+      </td>
+    </tr>
+  </table>
+</form>
+<!-- END_MODULE Admin_Config -->
