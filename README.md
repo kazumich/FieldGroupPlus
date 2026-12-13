@@ -36,8 +36,8 @@ a-blog cms の管理画面で、カスタムフィールドグループの入力
 
 ## 動作環境
 
-- a-blog cms Ver. 3.2.38 以降（`ACMS.Library.ReactDomClient` と、アセット API・`ACMS.events` を使うため）
-- 動作を確かめたのはローカル環境（`@ablogcms/media` 3.2.44 と同じ世代）だけです
+- 動作を確かめたのは、a-blog cms Ver. 3.2.44 世代のローカル環境だけです
+- `@ablogcms/media` 3.2.44 を同梱しています。このパッケージは保証対象外（[npm パッケージ](https://developer.a-blogcms.jp/document/javascript/npm-packages.html)）のため、ほかのバージョンで使うときは `frontend/package.json` のバージョンを CMS に合わせてビルドし直してください
 
 ## インストール
 
