@@ -5,7 +5,8 @@
   "description": "FieldGroupPlus の管理画面用 JS（ビルドして ../extension/plugins/FieldGroupPlus/assets に出力する）",
   "scripts": {
     "build": "node build.mjs ../extension/plugins/FieldGroupPlus/assets",
-    "analyze": "ANALYZE=1 node build.mjs ../extension/plugins/FieldGroupPlus/assets"
+    "analyze": "ANALYZE=1 node build.mjs ../extension/plugins/FieldGroupPlus/assets",
+    "licenses": "LICENSES=../extension/plugins/FieldGroupPlus/THIRD_PARTY_LICENSES.md node build.mjs ../extension/plugins/FieldGroupPlus/assets"
   },
   "dependencies": {
     "@ablogcms/media": "3.2.44",

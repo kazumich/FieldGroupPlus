@@ -1,5 +1,8 @@
 # Field Group Plus
 
+> このプラグインは、a-blog cms の将来のバージョンに取り入れることを検討するためのプロトタイプとして作られています。
+> 本体に取り入れられたときは、このプラグインは不要になります。
+
 a-blog cms の管理画面で、カスタムフィールドグループの入力を便利にするプラグインです。
 **テンプレートを変える必要はありません。** プラグインを入れると、管理画面にあるフィールドグループ（`.js-fieldgroup-sortable`）に機能が付きます。
 
@@ -51,7 +54,10 @@ npm install
 npx tsc -p .        # 型チェック
 npm run build       # assets/ に出力（出力先は毎回空にしてから書き出す）
 npm run analyze     # 最初に読み込む量と、チャンクごとの内訳を表示
+npm run licenses    # ビルドして、同梱したパッケージのライセンス表記（THIRD_PARTY_LICENSES.md）を作り直す
 ```
+
+依存パッケージを変えたときは `npm run licenses` でビルドし、`THIRD_PARTY_LICENSES.md` も一緒にコミットします。
 
 - React は本体のもの（`ACMS.Library.*`）を使い、同梱しません。それ以外（`@ablogcms/media` など）は同梱します
 - ESM で分割して出力し、メディア選択画面・HEIC 変換・PDF などの大きい部品は、使うときに初めて読み込みます（最初に読み込むのは 13 KB ほど）
@@ -65,3 +71,9 @@ npm run analyze     # 最初に読み込む量と、チャンクごとの内訳�
 | `src/media.ts` | メディアの複数選択・ドロップ |
 | `src/modal.tsx` | 本体と同じメディア選択画面（`@ablogcms/media` の MediaInsert）。選んだ順の記録、閉じたときのチェックの解除 |
 | `src/csv.ts` / `src/csv-menu.ts` | CSV の読み書きと「CSV ▾」メニュー |
+
+## ライセンス
+
+- このプラグインのコードは [MIT License](LICENSE) です（`extension/plugins/FieldGroupPlus/LICENSE` も同じもの）
+- `assets/` には、MIT・Apache-2.0 などのライブラリと、LGPL-3.0 の [heic-to](https://github.com/hoppergee/heic-to)（HEIC 画像の変換）を同梱しています。heic-to は手を加えずに別のファイルとして同梱し、HEIC 画像を扱うときだけ読み込みます
+- 同梱しているライブラリの一覧・入手先・ライセンス文は [THIRD_PARTY_LICENSES.md](extension/plugins/FieldGroupPlus/THIRD_PARTY_LICENSES.md)、LGPL-3.0 と GPL-3.0 の全文は [licenses/](extension/plugins/FieldGroupPlus/licenses/) にあります
